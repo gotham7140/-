@@ -1,4 +1,4 @@
-@font-face{font-family:O;src:url(oswald-cyrillic-700-normal.woff2);unicode-range:U+0400-052F,U+20BD}@font-face{font-family:O;src:url(oswald-latin-700-normal.woff2)}@font-face{font-family:C;src:url(caveat-cyrillic-700-normal.woff2)}
+@font-face{font-display:swap;font-family:O;src:url(oswald-cyrillic-700-normal.woff2);unicode-range:U+0400-052F,U+20BD}@font-face{font-display:swap;font-family:O;src:url(oswald-latin-700-normal.woff2)}@font-face{font-display:swap;font-family:C;src:url(caveat-cyrillic-700-normal.woff2)}
 :root{--ink:#221c18;--red:#dc361e;--cream:#fff5e3;--head:clamp(68px,11vh,106px);--edge:6vw;color:var(--ink);background:var(--cream);font-family:Arial,sans-serif;scroll-snap-type:y mandatory;scroll-behavior:smooth}
 *{box-sizing:border-box}body,h1,h2,p{margin:0}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;background:none;border:0;color:inherit;font:inherit;font-weight:bold;padding:0;transition:.24s}button:hover{transform:translateY(-2px)}button:active{scale:.97}svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 header{height:var(--head);display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);position:fixed;inset:0 0 auto;z-index:10;background:var(--cream)}.brand{font:italic 1000 38px Arial;letter-spacing:-3px;color:var(--red);gap:7px}.brand svg{height:47px;width:52px;stroke-width:3.6}nav{display:flex;gap:3vw}nav button{font-size:15px}nav button:hover,nav button.active{color:var(--red)}.cart,.primary{background:var(--ink);color:white;border-radius:60px;height:50px;padding:0 20px;font-size:15px}.cart span{border-radius:50%;background:var(--red);width:24px;line-height:24px;font-size:13px}
@@ -213,3 +213,79 @@ dialog h2,#menu h2,#build h2,.close{color:var(--gold)}
 dialog{padding:24px 18px}dialog .row{font-size:14px;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){.vapour,.boxTop{display:none}.viewed .dish{animation:none}}
+/* Compact screens, keyboard navigation */
+button:focus-visible,[role=button]:focus-visible{outline:2px solid #fff2ca;outline-offset:3px}
+.primary,.cart,.brand,.back{white-space:nowrap}
+@media(max-width:380px){
+ :root{--edge:4vw;--head:57px}
+ .brand{font-size:23px;gap:6px;letter-spacing:-1.6px}
+ .brand svg{width:28px;height:31px}
+ nav{margin-right:10px}
+ .cart{height:36px;font-size:12px;gap:4px;padding:0 9px}
+ .cart svg{width:16px}
+ .cart span{width:20px;line-height:20px}
+ .primary,#combo .line .primary{padding:0 13px;font-size:14px;gap:6px}
+ .line{gap:9px}
+ .line small{font-size:14px}
+ .line strong{font-size:26px}
+ #hero .hint{font-size:16px}
+ #hero .stage{height:42svh}
+ #hero .product{width:min(82%,36svh)}
+}
+@media(max-width:690px) and (max-height:690px) and (orientation:portrait){
+ #build .stage{height:30svh;margin:13px 0 6px}
+ #build .row{padding:2px 0}
+ #build .createbox,#combo .edit{margin-top:4px}
+ #options{margin:5px 0 7px}
+ #build,#combo,#menu{padding-bottom:14px}
+ #menu{gap:1svh;padding-top:calc(var(--head) + 24px)}
+ #cards article{padding:.75svh 0}
+ #cards .dish{height:15svh}
+ #combo .stage{height:36svh}
+ #combo .meal{width:min(95%,46svh)}
+ .boxActions{gap:10px}
+ #combo .edit{font-size:12px}
+ #hero .more{bottom:1.4svh}
+}
+@media(orientation:landscape) and (max-height:550px){
+ :root{--head:50px;--edge:4vw}
+ header .brand{font-size:25px;gap:6px}
+ header .brand svg{width:28px;height:30px}
+ header .cart{height:34px;padding:0 11px;font-size:12px;gap:5px}
+ nav{gap:2vw}nav button{font-size:13px}
+ section,#hero,#build,#menu,#combo{top:0;min-height:100svh;padding-bottom:10px}
+ #hero .stage,#build .stage,#combo .stage{height:calc(100svh - 66px)}
+ #hero .product{width:min(85%,72svh)}
+ #hero h1{font-size:min(8.7vw,12svh)}
+ #hero p{font-size:clamp(12px,3.55svh,16px);margin:2.4svh 0}
+ #hero .copy{transform:none}
+ #hero .hint{font-size:16px;top:3%;left:-2%}
+ .hint svg{width:40px;height:26px}
+ .primary,#combo .line .primary{height:36px;font-size:13px;padding:0 14px;gap:6px}
+ .line{gap:10px}.line small{font-size:12px}.line strong{font-size:23px}
+ #hero .seal{width:min(8vw,15vh)}
+ #build .copy,#combo .copy{width:46%}
+ #build .stage,#combo .stage{width:52%}
+ #build h2,#combo h2,#menu h2{font-size:min(5.2vw,8svh)}
+ .back{top:var(--head);font-size:12px}
+ #options{margin:5px 0}.row{font-size:14px;padding:2px 0}
+ .qty button{width:25px;height:25px;font-size:18px}
+ .createbox,#combo .edit,#cards .edit,#toggle{font-size:12px;margin-top:3px}
+ #combo .script{display:none}.contents{margin:1vh 0}
+ .contents div{font-size:14px;padding:1.4vh 0}
+ .contents small{font-size:12px}
+ .boxActions{gap:12px}
+ #combo .meal{width:min(94%,84svh)}
+ #menu{gap:1.5svh}
+ .dish{height:31svh}h3{margin:4px 0 8px;font-size:19px}
+ .plus{height:32px;width:32px}
+ #toggle{right:0;bottom:0}
+}
+@media(orientation:landscape) and (max-width:680px){
+ nav button:not(:last-child){display:none}
+ nav{margin-left:auto;margin-right:12px}
+ .cart svg,.line .primary svg{display:none}
+ .line{gap:6px}.line .primary{padding:0 10px}
+ .boxActions{gap:5px}
+ #combo .edit{font-size:11px}
+}

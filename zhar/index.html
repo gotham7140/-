@@ -4,7 +4,7 @@
 <meta property="og:image" content="https://gotham7140.github.io/-/zhar/smash.webp">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<title>ЖАР! — Бургеры на огне</title><link rel=stylesheet href="style.css">
+<link rel="preload" href="oswald-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin><title>ЖАР! — Бургеры на огне</title><link rel=stylesheet href="style.css?v=2">
 <body class="opening">
 <div id="intro" hidden>
  <div class="monogram"><svg><use href="#logo"/></svg>ЖАР!</div>
@@ -17,22 +17,22 @@
 </defs></svg>
 <header><button class=brand onclick="go(0)"><svg><use href="#logo"/></svg>ЖАР!</button>
 <nav><button onclick="go(0)">Главная</button><button onclick="go(1)">Конструктор</button><button onclick="go(2)">Комбо</button><button onclick="go(3)">Меню</button></nav>
-<button class=cart onclick="basket()"><svg><use href="#bag"/></svg>Корзина <span id=count>0</span></button></header>
+<button class=cart onclick="basket()"><svg><use href="#bag"/></svg>Корзина <span id=count aria-live="polite">0</span></button></header>
 <main>
 <section id=hero><div class=copy><div class=script>На открытом огне</div><h1>ДВОЙНОЙ<br><b>СМЭШ</b></h1>
 <p>Две говяжьи котлеты, двойной чеддер, свежие овощи и фирменный соус на булочке бриошь.</p>
 <div class=line><button class=primary onclick="add(recipes[0],false,this)"><svg><use href="#bag"/></svg>В корзину</button><strong>590 ₽</strong><small>420 г</small></div></div>
-<div class=stage><div class=product><button id=big aria-label="Разобрать бургер"><img class="tray" src="case.webp" fetchpriority="high" draggable="false" alt=""><canvas id="fresh"></canvas><img class="rim" src="case.webp" alt="" draggable="false"><span class="vapour" aria-hidden="true"><i></i><i></i><i></i></span><span class="boxTop" aria-hidden="true">ЖАР!</span></button></div><button class=hint onclick="go(1)">Разбери меня<svg viewBox="0 0 90 60"><path d="M4 12Q58 -4 75 54M54 43L76 54 80 32"/></svg></button>
+<div class=stage><div class=product><button id=big aria-label="Разобрать бургер"><img class="tray" src="case.webp?v=2" srcset="small.webp 640w, case.webp?v=2 1050w" sizes="(max-width:690px) 46vw, 42vw" fetchpriority="high" draggable="false" alt=""><canvas id="fresh"></canvas><img class="rim" src="case.webp?v=2" srcset="small.webp 640w, case.webp?v=2 1050w" sizes="(max-width:690px) 46vw, 42vw" alt="" draggable="false"><span class="vapour" aria-hidden="true"><i></i><i></i><i></i></span><span class="boxTop" aria-hidden="true">ЖАР!</span></button></div><button class=hint onclick="go(1)">Разбери меня<svg viewBox="0 0 90 60"><path d="M4 12Q58 -4 75 54M54 43L76 54 80 32"/></svg></button>
 <div class=seal><svg viewBox="0 0 120 120"><defs><path id=ring d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs><text><textPath href="#ring" textLength="275">ГОВЯДИНА ✦ ГОВЯДИНА ✦ </textPath></text><text x="60" y="71" text-anchor="middle" class=percent>100%</text></svg></div></div>
 <button class=more onclick="custom=recipes[0].slice();update();go(2)"><i></i>Собрать комбо-бокс</button></section>
-<section id=build><button class=back onclick="go(0)">Свернуть</button><div class=copy><h2>СОБЕРИ СВОЙ</h2><div id=options></div><div class=line><button class=primary onclick="add(custom,false,this)">В корзину</button><strong id=sum></strong><small id=mass></small></div><button class="edit createbox" onclick="go(2)">Собрать бокс с фри и колой</button></div><div class=stage><button id=split aria-label="Собрать или разобрать"></button><button id=toggle onclick="flip()">Собрать бургер</button></div></section>
+<section id=build><button class=back onclick="go(0)">Свернуть</button><div class=copy><h2>СОБЕРИ СВОЙ</h2><div id=options></div><div class=line><button class=primary onclick="add(custom,false,this)">В корзину</button><strong id=sum aria-live="polite"></strong><small id=mass></small></div><button class="edit createbox" onclick="go(2)">Собрать бокс с фри и колой</button></div><div class=stage><button id=split aria-label="Собрать или разобрать"></button><button id=toggle onclick="flip()">Собрать бургер</button></div></section>
 <section id=combo><button class=back onclick="go(1)">Изменить бургер</button>
 <div class=copy><div class=script>Всё вместе!</div><h2>КОМБО-БОКС</h2>
 <div class=contents><div><span id=recipe></span><b id=base></b></div><div>Картошка фри <small>120 г</small><b>120 ₽</b></div><div>Кола <small>0,4 л</small><b>90 ₽</b></div></div>
 <div class=line><button class=primary onclick="add(custom,true,this)"><svg><use href="#bag"/></svg>Бокс в корзину</button><strong id=boxprice></strong></div>
 <div class="boxActions"><button class=edit onclick="replay()">Повторить сборку</button><button class=edit id="peek" onclick="toggleCover()">Открыть бокс</button></div></div>
 <div class=stage><div class="meal" role="button" tabindex="0" aria-label="Открыть бокс" aria-expanded="false">
-<img class="empty" src="empty.webp" alt="">
+<img class="empty" data-src="empty.webp?v=2" alt="">
 <div class="floor" aria-hidden="true"><i class="shade left"></i><i class="shade middle"></i><i class="shade right"></i></div>
 <div class="boxShadow"></div>
 <div class="hinge" aria-hidden="true">
@@ -40,9 +40,9 @@
  <div class="insideKraft"><span>Приятного аппетита!</span></div>
  <div class="edge"></div>
 </div>
-<div class="food left"><img src="fries.webp" alt=""></div>
-<div class="food middle"><img id="classic" src="burger.webp" alt=""><canvas id="comboBurger"></canvas></div>
-<div class="food right"><img src="cola.webp" alt=""></div>
+<div class="food left"><img data-src="fries.webp?v=2" alt=""></div>
+<div class="food middle"><img id="classic" data-src="burger.webp?v=2" alt=""><canvas id="comboBurger"></canvas></div>
+<div class="food right"><img data-src="cola.webp?v=2" alt=""></div>
 </div></div></section><section id=menu><button class=back onclick="go(2)">Свернуть</button><h2>МЕНЮ</h2><div id=cards></div><button class=edit onclick="go(0)">На главную</button></section>
-</main><dialog id=drawer><button class=close onclick="drawer.close()" aria-label="Закрыть">×</button><h2>КОРЗИНА</h2><div id=items></div></dialog>
-<script src="app.js"></script></body></html>
+</main><dialog id=drawer aria-label="Корзина"><button class=close onclick="drawer.close()" aria-label="Закрыть">×</button><h2>КОРЗИНА</h2><div id=items></div></dialog>
+<script src="app.js?v=2"></script></body></html>
